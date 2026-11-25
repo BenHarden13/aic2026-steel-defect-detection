@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Competition data, checkpoints, and outputs (strictly excluded per competition NDA)
+/data/
+/datasets/
+/weights/
+/checkpoints/
+/outputs/
+/work_dir/
+/submissions/
+*.ckpt
+*.pth
+*.pt
+*.onnx
+*.engine
+*.zip
+*.tar
+*.tar.gz
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.xml
+*.pkl
+*.npz
+
+# Keep documentation visual assets tracked
+!assets/
+!assets/*.png
+!assets/*.svg
+
+# Local runtime state & logs
+*.log
+*.lock
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

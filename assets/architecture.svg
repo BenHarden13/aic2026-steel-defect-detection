@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrowSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="1160" height="520" rx="14" fill="url(#bgGrad)" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="32" y="34" font-size="16" font-weight="700" fill="#0F172A" letter-spacing="-0.2">End-to-End Architecture · Single-Checkpoint Ultra-High-Resolution Steel Defect Detection</text>
+  <text x="32" y="53" font-size="11.5" fill="#64748B">Offline Orthogonal Model Soups  →  Scale-Aligned Serial Multi-View Inference (4096×3000)  →  5-Stage Deterministic Post-Processing</text>
+
+  <!-- ==================== STAGE 1 BAND ==================== -->
+  <rect x="24" y="68" width="1112" height="132" rx="10" fill="#F1F5F9" fill-opacity="0.55" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="36" y="76" width="236" height="22" rx="11" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="48" y="91" font-size="10.5" font-weight="700" fill="#4338CA" letter-spacing="0.4">STAGE 1 · OFFLINE TRAINING &amp; MODEL SOUPS</text>
+
+  <!-- Node 1.1: Source Data -->
+  <rect x="38" y="108" width="195" height="78" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="52" y="129" font-size="12" font-weight="700" fill="#0F172A">Source Images + VOC XML</text>
+  <text x="52" y="147" font-size="10.5" fill="#475569">4096×3000 grayscale · 9 classes</text>
+  <text x="52" y="163" font-size="10.5" fill="#475569">Coil/board-grouped 5-fold split</text>
+  <text x="52" y="178" font-size="10" font-weight="600" fill="#4F46E5">Zero cross-plate leakage</text>
+
+  <!-- Arrow 1.1 -> 1.2 -->
+  <line x1="233" y1="147" x2="263" y2="147" stroke="#64748B" stroke-width="1.6" marker-end="url(#arrowSlate)"/>
+
+  <!-- Node 1.2: Tiling -->
+  <rect x="268" y="108" width="218" height="78" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" filter="url(#cardShadow)"/>
+  <text x="282" y="129" font-size="12" font-weight="700" fill="#0F172A">Scale-Consistent Tiling</text>
+  <text x="282" y="147" font-size="10.5" fill="#475569">1024² windows · stride 768 (overlap 256)</text>
+  <text x="282" y="163" font-size="10.5" fill="#475569">Class-aware truncation + qilie ×6 centered</text>
+  <text x="282" y="178" font-size="10" font-weight="600" fill="#4F46E5">65:35 stratified empty sampling</text>
+
+  <!-- Arrows 1.2 -> 3 Orthogonal Branches -->
+  <path d="M 486 147 L 508 147 L 508 117 L 530 117" fill="none" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+  <line x1="486" y1="147" x2="530" y2="147" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+  <path d="M 486 147 L 508 147 L 508 177 L 530 177" fill="none" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+
+  <!-- 3 Orthogonal Branches -->
+  <rect x="536" y="102" width="272" height="27" rx="6" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <circle cx="549" cy="115.5" r="4" fill="#4F46E5"/>
+  <text x="560" y="119.5" font-size="10.8" font-weight="700" fill="#1E1B4B">v9A (ep5)</text>
+  <text x="625" y="119.5" font-size="10.2" fill="#475569">Cosine + multi-scale · High-Recall Anchor</text>
+
+  <rect x="536" y="134" width="272" height="27" rx="6" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <circle cx="549" cy="147.5" r="4" fill="#0D9488"/>
+  <text x="560" y="151.5" font-size="10.8" font-weight="700" fill="#1E1B4B">v9C2 (ep8)</text>
+  <text x="625" y="151.5" font-size="10.2" fill="#475569">Online Photometric · Dark-Plate Domain Shift</text>
+
+  <rect x="536" y="166" width="272" height="27" rx="6" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.2"/>
+  <circle cx="549" cy="179.5" r="4" fill="#D97706"/>
+  <text x="560" y="183.5" font-size="10.8" font-weight="700" fill="#1E1B4B">v9E2 (ep8)</text>
+  <text x="625" y="183.5" font-size="10.2" fill="#475569">Class-Weighted IA-BCE · Weak-Class mAP</text>
+
+  <!-- Arrows 3 Branches -> Model Soup -->
+  <path d="M 808 116 L 832 116 L 832 147 L 856 147" fill="none" stroke="#4F46E5" stroke-width="1.5"/>
+  <line x1="808" y1="147" x2="856" y2="147" stroke="#4F46E5" stroke-width="1.5" marker-end="url(#arrowIndigo)"/>
+  <path d="M 808 180 L 832 180 L 832 147 L 856 147" fill="none" stroke="#4F46E5" stroke-width="1.5"/>
+
+  <!-- Node 1.4: Single Fixed Checkpoint -->
+  <rect x="862" y="106" width="256" height="82" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.8" filter="url(#cardShadow)"/>
+  <text x="878" y="128" font-size="12.5" font-weight="700" fill="#312E81">Single Fixed Checkpoint</text>
+  <text x="878" y="146" font-size="10.8" font-weight="600" fill="#4338CA">RF-DETR Large (DINOv2 Windowed)</text>
+  <text x="878" y="163" font-size="10.2" fill="#475569">Uniform 3-way parameter average</text>
+  <text x="878" y="179" font-size="10.2" font-weight="600" fill="#0F172A">0× extra inference cost · R ≈ max(Rᵢ)</text>
+
+  <!-- Vertical Connector Stage 1 -> Stage 2 -->
+  <path d="M 990 188 L 990 210 L 580 210 L 580 226" fill="none" stroke="#4F46E5" stroke-width="1.8" marker-end="url(#arrowIndigo)"/>
+  <rect x="695" y="199" width="186" height="20" rx="10" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1"/>
+  <text x="788" y="212.5" text-anchor="middle" font-size="10" font-weight="600" fill="#4338CA">Frozen Weights (1× model.ckpt)</text>
+
+  <!-- ==================== STAGE 2 BAND ==================== -->
+  <rect x="24" y="232" width="1112" height="122" rx="10" fill="#F0FDFA" fill-opacity="0.55" stroke="#99F6E4" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="36" y="240" width="318" height="22" rx="11" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="1"/>
+  <text x="48" y="255" font-size="10.5" font-weight="700" fill="#0F766E" letter-spacing="0.4">STAGE 2 · SCALE-ALIGNED SERIAL MULTI-VIEW INFERENCE</text>
+
+  <!-- Input Image -->
+  <rect x="38" y="272" width="160" height="70" rx="8" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="52" y="294" font-size="12" font-weight="700" fill="#0F172A">Test Steel Plate</text>
+  <text x="52" y="311" font-size="10.5" fill="#475569">4096×3000 full frame</text>
+  <text x="52" y="327" font-size="10" font-weight="600" fill="#0D9488">8-img chunked resume</text>
+
+  <!-- Arrows Input -> 4 Views -->
+  <line x1="198" y1="307" x2="226" y2="307" stroke="#0D9488" stroke-width="1.6" marker-end="url(#arrowTeal)"/>
+
+  <!-- View 1: Main -->
+  <rect x="232" y="270" width="218" height="74" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="245" y="289" font-size="11.5" font-weight="700" fill="#0F172A">① Main Detail View (1.125×)</text>
+  <text x="245" y="306" font-size="10.3" fill="#475569">1024/256 slice → 1152 + hflip</text>
+  <text x="245" y="321" font-size="10.3" fill="#475569">Logs exact window-origin sidecar</text>
+  <text x="245" y="336" font-size="9.8" font-weight="600" fill="#0D9488">Local fine defects + boundary audit</text>
+
+  <!-- View 2: Long -->
+  <rect x="466" y="270" width="212" height="74" rx="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="479" y="289" font-size="11.5" font-weight="700" fill="#0F172A">② Long Context View (1.0×)</text>
+  <text x="479" y="306" font-size="10.3" fill="#475569">2048/512 slice → 2048 (native)</text>
+  <text x="479" y="321" font-size="10.3" fill="#475569">Fixes 0.5625× OOD scale mismatch</text>
+  <text x="479" y="336" font-size="9.8" font-weight="600" fill="#0D9488">Long cracks &gt;1024px (+30 TP)</text>
+
+  <!-- View 3: Peers -->
+  <rect x="694" y="270" width="206" height="74" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="707" y="289" font-size="11.5" font-weight="700" fill="#0F172A">③④ Consensus Peer Views</text>
+  <text x="707" y="306" font-size="10.3" fill="#475569">1024→1280 + hflip (1.25×)</text>
+  <text x="707" y="321" font-size="10.3" fill="#475569">1024→1152 + vflip (1.125×)</text>
+  <text x="707" y="336" font-size="9.8" font-weight="600" fill="#0D9488">3-way geometric verification</text>
+
+  <!-- View 4: Native Expansion -->
+  <rect x="916" y="270" width="202" height="74" rx="8" fill="#FFFFFF" stroke="#5EEAD4" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="929" y="289" font-size="11.5" font-weight="700" fill="#0F172A">Native Query Expansion</text>
+  <text x="929" y="306" font-size="10.3" fill="#475569">Same forward: 300 → 3000 pairs</text>
+  <text x="929" y="321" font-size="10.3" fill="#475569">Prefix-300 bit-identical assert</text>
+  <text x="929" y="336" font-size="9.8" font-weight="600" fill="#0D9488">Per-box foreground argmax filter</text>
+
+  <!-- Vertical Connector Stage 2 -> Stage 3 -->
+  <line x1="580" y1="354" x2="580" y2="376" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+
+  <!-- ==================== STAGE 3 BAND ==================== -->
+  <rect x="24" y="382" width="1112" height="122" rx="10" fill="#FFFBEB" fill-opacity="0.65" stroke="#FDE68A" stroke-width="1" stroke-dasharray="4 3"/>
+  <rect x="36" y="390" width="330" height="22" rx="11" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="48" y="405" font-size="10.5" font-weight="700" fill="#B45309" letter-spacing="0.4">STAGE 3 · 5-STAGE DETERMINISTIC POST-PROCESSING</text>
+
+  <!-- P1 -->
+  <rect x="38" y="420" width="184" height="72" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="50" y="439" font-size="11.2" font-weight="700" fill="#0F172A">1. Vectorized Soft-NMS</text>
+  <text x="50" y="456" font-size="10" fill="#475569">NumPy Gaussian (&gt;50×)</text>
+  <text x="50" y="471" font-size="10" fill="#475569">Class-wise σ = 0.35 / 0.50</text>
+  <text x="50" y="485" font-size="9.5" font-weight="600" fill="#B45309">Exact scalar parity</text>
+
+  <line x1="222" y1="456" x2="240" y2="456" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- P2 -->
+  <rect x="245" y="420" width="194" height="72" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="257" y="439" font-size="11.2" font-weight="700" fill="#0F172A">2. Fragment Suppression</text>
+  <text x="257" y="456" font-size="10" fill="#475569">Long guard (s_L ≥ 0.5·s_M)</text>
+  <text x="257" y="471" font-size="10" fill="#475569">Internal tile-cut sidecar decay</text>
+  <text x="257" y="485" font-size="9.5" font-weight="600" fill="#B45309">mAP +1.01 pp (71.29→71.49)</text>
+
+  <line x1="439" y1="456" x2="457" y2="456" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- P3 -->
+  <rect x="462" y="420" width="206" height="72" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="474" y="439" font-size="11.2" font-weight="700" fill="#0F172A">3. Empirical-Bayes Priors</text>
+  <text x="474" y="456" font-size="10" fill="#475569">Line + Board + ±50 Neighbor</text>
+  <text x="474" y="471" font-size="10" fill="#475569">Lateral 3-bin · Risk-cls guard</text>
+  <text x="474" y="485" font-size="9.5" font-weight="600" fill="#B45309">mAP +1.29 pp · ΔTP = 0</text>
+
+  <line x1="668" y1="456" x2="686" y2="456" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- P4 -->
+  <rect x="691" y="420" width="194" height="72" rx="8" fill="#FFFFFF" stroke="#FCD34D" stroke-width="1.3" filter="url(#cardShadow)"/>
+  <text x="703" y="439" font-size="11.2" font-weight="700" fill="#0F172A">4. Consensus Refinement</text>
+  <text x="703" y="456" font-size="10" fill="#475569">3-way mutual IoU ≥ 0.70</text>
+  <text x="703" y="471" font-size="10" fill="#475569">0.50 / 0.25 / 0.25 + backup</text>
+  <text x="703" y="485" font-size="9.5" font-weight="600" fill="#B45309">4,627 refined · mAP 62.23%</text>
+
+  <line x1="885" y1="456" x2="903" y2="456" stroke="#D97706" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- P5: Dual Output -->
+  <rect x="908" y="420" width="210" height="72" rx="8" fill="#0F172A" stroke="#0F172A" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <text x="921" y="439" font-size="11.2" font-weight="700" fill="#FFFFFF">5. Dual-Mode Delivery</text>
+  <text x="921" y="456" font-size="10" fill="#34D399" font-weight="600">• Competition: R 99.03% (71.87)</text>
+  <text x="921" y="471" font-size="10" fill="#93C5FD" font-weight="600">• Factory: --deploy-threshold</text>
+  <text x="921" y="485" font-size="9.5" fill="#94A3B8">O(1)-RAM streaming ZIP + SHA256</text>
+</svg>

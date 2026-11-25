@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "steelscale-detr"
+version = "1.0.0"
+description = "SteelScale-DETR: Single-checkpoint RF-DETR Large + Orthogonal Model Soups + Scale-Aligned Multi-View Inference for 4096x3000 Steel Surface Defect Detection (AIC 2026 National 2nd Prize / Provincial 1st Prize)."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+keywords = [
+    "object-detection",
+    "rf-detr",
+    "steel-defect-detection",
+    "industrial-inspection",
+    "model-soups",
+    "sliding-window",
+]
+dependencies = [
+    "numpy>=2.0",
+    "opencv-python>=4.10",
+    "pillow>=10.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["src*"]

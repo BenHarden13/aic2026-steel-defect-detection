@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you find this methodology or engineering codebase helpful, please cite it as below."
+title: "SteelScale-DETR: Scale-Aligned RF-DETR & Orthogonal Model Soups for Ultra-High-Resolution Steel Surface Defect Detection"
+type: software
+authors:
+  - alias: "BenHarden13"
+repository-code: "https://github.com/BenHarden13/aic2026-steel-defect-detection"
+license: MIT
+date-released: "2026-11-25"
+keywords:
+  - steel surface defect detection
+  - RF-DETR
+  - model soups
+  - sliding-window inference
+  - industrial computer vision
